@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI 기반 감성 분석 서비스 MoodLens - 입력한 텍스트의 감성, 신뢰도, 분석 이유를 한눈에 확인하세요.">
+  <title>MoodLens — AI 감성 분석 서비스</title>
+  
+  <!-- 구글 폰트 (Inter / Outfit) 지정 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- CSS 스타일시트 -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Header: 서비스 브랜드 영역 -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="/" class="brand-logo">
+        <span class="logo-icon" aria-hidden="true">✨</span>
+        <span class="logo-text">MoodLens</span>
+      </a>
+      <nav class="header-nav">
+        <span class="nav-tag">AI Powered</span>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content: 메인 작업 영역 -->
+  <main class="site-main">
+    <div class="main-container">
+      
+      <!-- Hero Section: 소개 영역 -->
+      <section class="hero-section">
+        <h1 class="hero-title">
+          문장의 감정을 <br>
+          <span class="highlight-text">한눈에 확인하세요.</span>
+        </h1>
+        <p class="hero-subtitle">
+          텍스트를 입력하시면 AI가 감성(긍정/중립/부정)과 판단 이유를 명확하게 분석해 드립니다.
+        </p>
+      </section>
+
+      <!-- Analyzer Section: 입력 및 분석 카드 -->
+      <section class="analyzer-section">
+        <div class="card input-card">
+          <form id="analyze-form" class="analyze-form" novalidate>
+            <!-- 라벨 & 글자 수 카운터 -->
+            <div class="form-header">
+              <label for="text-input" class="input-label">분석할 텍스트 입력</label>
+              <span id="char-counter" class="char-counter" aria-live="polite">0 / 2,000자</span>
+            </div>
+
+            <!-- 텍스트 입력창 -->
+            <div class="textarea-wrapper">
+              <textarea 
+                id="text-input" 
+                name="text" 
+                class="text-input" 
+                rows="6" 
+                maxlength="2000" 
+                placeholder="감성을 분석하고 싶은 문장이나 글을 입력하세요. (예: 오늘 팀 프로젝트 발표를 마쳤는데 정말 가슴 벅차고 기쁜 하루였어!)" 
+                required
+              ></textarea>
+            </div>
+
+            <!-- 에러 메시지 영역 (접근성 live region) -->
+            <div id="error-banner" class="error-banner hidden" role="alert" aria-live="assertive">
+              <span class="error-icon" aria-hidden="true">⚠️</span>
+              <span id="error-message" class="error-message"></span>
+            </div>
+
+            <!-- 버튼 영역 -->
+            <div class="form-footer">
+              <button type="button" id="reset-btn" class="btn btn-secondary hidden">
+                다시 작성하기
+              </button>
+              <button type="submit" id="submit-btn" class="btn btn-primary">
+                <span class="btn-text">감성 분석하기</span>
+                <span class="btn-spinner hidden" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Result Section: 분석 결과 표시 카드 -->
+      <section id="result-section" class="result-section hidden" aria-live="polite">
+        <div class="card result-card">
+          <div class="result-card-header">
+            <h2 class="result-card-title">분석 결과</h2>
+            <span id="sentiment-badge" class="sentiment-badge badge-neutral">중립</span>
+          </div>
+
+          <!-- 신뢰도 영역 -->
+          <div class="confidence-container">
+            <div class="confidence-header">
+              <span class="confidence-label">AI 신뢰도</span>
+              <span id="confidence-text" class="confidence-value">0%</span>
+            </div>
+            <div class="progress-bar-bg" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progress-bar-wrapper">
+              <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- 분석 이유 영역 -->
+          <div class="reason-container">
+            <h3 class="reason-title">분석 근거 및 이유</h3>
+            <blockquote id="reason-text" class="reason-text">
+              분석 이유가 여기에 표시됩니다.
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 MoodLens. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Vanilla JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
